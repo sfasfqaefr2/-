@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  星吧 - 官方网站首页
+  设计：现代简约 · 科技感 · 专业信赖
+  主色：#1a1a4e  辅色：#f0c040  底色：#ffffff
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星吧 | AI驱动的高效建站 - 让每个企业都拥有专业官网</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ===================== 全局重置 & 基础 ===================== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                   "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      color: #333; background: #fff; line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===================== 通用组件 ===================== */
+    .section-title {
+      text-align: center; font-size: 2rem; font-weight: 700;
+      color: #1a1a4e; margin-bottom: 1rem;
+    }
+    .section-subtitle {
+      text-align: center; font-size: 1.05rem;
+      color: #666; margin-bottom: 3rem;
+    }
+    .btn {
+      display: inline-block; padding: 14px 40px; border-radius: 6px;
+      font-size: 1rem; font-weight: 600; cursor: pointer;
+      transition: all .3s ease; border: none;
+    }
+    .btn-primary {
+      background: #f0c040; color: #1a1a4e;
+    }
+    .btn-primary:hover {
+      background: #e0b030; transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(240,192,64,.35);
+    }
+    .btn-outline {
+      background: transparent; color: #f0c040;
+      border: 2px solid #f0c040;
+    }
+    .btn-outline:hover {
+      background: #f0c040; color: #1a1a4e; transform: translateY(-2px);
+    }
+    .btn-dark {
+      background: #1a1a4e; color: #fff;
+    }
+    .btn-dark:hover {
+      background: #2a2a6e; transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(26,26,78,.3);
+    }
+
+    /* ===================== 导航栏 ===================== */
+    .navbar {
+      position: fixed; top: 0; left: 0; width: 100%;
+      background: rgba(255,255,255,.95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid #eee; z-index: 1000;
+      transition: box-shadow .3s ease;
+    }
+    .navbar.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.08); }
+    .navbar .container {
+      display: flex; justify-content: space-between;
+      align-items: center; height: 68px;
+    }
+    .navbar .logo {
+      font-size: 1.5rem; font-weight: 800; color: #1a1a4e;
+      letter-spacing: -0.5px;
+    }
+    .navbar .logo i { color: #f0c040; margin-right: 4px; }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      font-size: .95rem; color: #555; font-weight: 500;
+      transition: color .3s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: -4px;
+      width: 0; height: 2px; background: #f0c040;
+      transition: width .3s ease;
+    }
+    .nav-links a:hover { color: #1a1a4e; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: #1a1a4e; }
+    .nav-links a.active::after { width: 100%; }
+
+    /* 移动端汉堡菜单 */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; background: none; border: none;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2.5px;
+      background: #1a1a4e; border-radius: 2px;
+      transition: all .3s ease;
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,6px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-6px); }
+
+    /* ===================== 页脚 ===================== */
+    .footer {
+      background: #1a1a4e; color: rgba(255,255,255,.7);
+      padding: 40px 0 24px;
+    }
+    .footer .container {
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 20px;
+    }
+    .footer-brand .logo {
+      font-size: 1.4rem; font-weight: 800; color: #fff;
+    }
+    .footer-brand .logo i { color: #f0c040; }
+    .footer-brand p { font-size: .85rem; margin-top: 4px; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: .88rem; transition: color .3s; }
+    .footer-links a:hover { color: #f0c040; }
+    .footer-bottom {
+      margin-top: 24px; padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      text-align: center; font-size: .82rem;
+    }
+
+    /* ===================== Hero 主视觉区 ===================== */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      background: linear-gradient(135deg, #1a1a4e 0%, #2a2a7e 50%, #1a1a4e 100%);
+      position: relative; overflow: hidden; padding: 100px 0 60px;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -50%; right: -20%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(240,192,64,.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: -30%; left: -10%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(240,192,64,.05) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero .container {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; gap: 60px;
+    }
+    .hero-text { flex: 1; }
+    .hero-text h1 {
+      font-size: 3.2rem; font-weight: 800; line-height: 1.25;
+      color: #fff; margin-bottom: 20px;
+    }
+    .hero-text .highlight { color: #f0c040; }
+    .hero-text p {
+      font-size: 1.1rem; color: rgba(255,255,255,.75);
+      margin-bottom: 32px; line-height: 1.8;
+    }
+    .hero-text .btn { font-size: 1.05rem; padding: 16px 44px; }
+    .hero-text .trust-badge {
+      margin-top: 28px; display: flex; gap: 30px; flex-wrap: wrap;
+    }
+    .hero-text .trust-badge span {
+      color: rgba(255,255,255,.5); font-size: .85rem;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .hero-text .trust-badge i { color: #f0c040; }
+    .hero-visual {
+      flex: 1; display: flex; justify-content: center;
+    }
+    .hero-visual .mockup {
+      width: 100%; max-width: 480px; height: 320px;
+      background: rgba(255,255,255,.06);
+      border-radius: 16px; border: 1px solid rgba(255,255,255,.1);
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; color: rgba(255,255,255,.3);
+      font-size: .9rem; backdrop-filter: blur(10px);
+      position: relative; overflow: hidden;
+    }
+    .hero-visual .mockup .dots {
+      position: absolute; top: 16px; left: 16px; display: flex; gap: 6px;
+    }
+    .hero-visual .mockup .dots span {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(255,255,255,.2);
+    }
+    .hero-visual .mockup .dots span:nth-child(1) { background: #ff5f56; }
+    .hero-visual .mockup .dots span:nth-child(2) { background: #ffbd2e; }
+    .hero-visual .mockup .dots span:nth-child(3) { background: #27c93f; }
+    .hero-visual .mockup i { font-size: 3rem; color: #f0c040; margin-bottom: 12px; }
+    .hero-visual .mockup p { color: rgba(255,255,255,.4); }
+
+    /* ===================== 核心优势 ===================== */
+    .advantages {
+      padding: 90px 0; background: #f8f9fc;
+    }
+    .advantages .cards {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 30px;
+    }
+    .advantages .card {
+      background: #fff; border-radius: 16px; padding: 40px 30px;
+      text-align: center; transition: all .4s ease;
+      border: 1px solid #eee; position: relative; overflow: hidden;
+    }
+    .advantages .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(26,26,78,.1);
+      border-color: #f0c040;
+    }
+    .advantages .card .icon {
+      width: 72px; height: 72px; border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px; font-size: 2rem;
+      background: rgba(26,26,78,.05); color: #1a1a4e;
+      transition: all .3s;
+    }
+    .advantages .card:hover .icon {
+      background: #1a1a4e; color: #f0c040;
+    }
+    .advantages .card h3 { font-size: 1.25rem; color: #1a1a4e; margin-bottom: 8px; }
+    .advantages .card .badge {
+      display: inline-block; padding: 3px 14px; border-radius: 20px;
+      font-size: .8rem; font-weight: 600; margin-bottom: 14px;
+    }
+    .badge-gold { background: #fef3d5; color: #b8860b; }
+    .badge-blue { background: #e0e5ff; color: #1a1a4e; }
+    .badge-green { background: #dff0e0; color: #2d7d3a; }
+    .advantages .card p { color: #666; font-size: .93rem; line-height: 1.7; }
+
+    /* ===================== 服务流程 ===================== */
+    .process { padding: 90px 0; }
+    .process .steps {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 24px;
+      position: relative;
+    }
+    .process .steps::before {
+      content: ''; position: absolute; top: 48px; left: 12.5%;
+      width: 75%; height: 2px; background: linear-gradient(to right, #f0c040, #1a1a4e);
+      z-index: 0;
+    }
+    .process .step {
+      text-align: center; position: relative; z-index: 1;
+      padding: 0 12px;
+    }
+    .process .step .num {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px; font-size: 1.3rem; font-weight: 700;
+      background: #1a1a4e; color: #f0c040; transition: all .3s;
+    }
+    .process .step:hover .num {
+      transform: scale(1.1); box-shadow: 0 8px 24px rgba(240,192,64,.3);
+    }
+    .process .step h4 { font-size: 1.05rem; color: #1a1a4e; margin-bottom: 6px; }
+    .process .step p { font-size: .88rem; color: #888; }
+
+    /* ===================== 底部CTA ===================== */
+    .cta-section {
+      padding: 80px 0; background: linear-gradient(135deg, #1a1a4e, #2a2a7e);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 30% 50%, rgba(240,192,64,.06), transparent 60%);
+    }
+    .cta-section .container { position: relative; z-index: 1; }
+    .cta-section h2 {
+      font-size: 2.2rem; font-weight: 700; color: #fff; margin-bottom: 12px;
+    }
+    .cta-section p {
+      color: rgba(255,255,255,.65); font-size: 1.05rem; margin-bottom: 32px;
+    }
+    .cta-section .btn { font-size: 1.05rem; padding: 16px 48px; }
+
+    /* ===================== 入场动效 ===================== */
+    .fade-in {
+      opacity: 0; transform: translateY(30px);
+      transition: all .7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===================== 响应式 ===================== */
+    @media (max-width: 992px) {
+      .hero .container { flex-direction: column; text-align: center; }
+      .hero-text h1 { font-size: 2.4rem; }
+      .hero-text .trust-badge { justify-content: center; }
+      .hero-visual .mockup { max-width: 100%; }
+      .advantages .cards { grid-template-columns: repeat(2,1fr); }
+      .process .steps { grid-template-columns: repeat(2,1fr); }
+      .process .steps::before { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0;
+        width: 100%; background: #fff; flex-direction: column;
+        padding: 20px 24px; gap: 16px;
+        border-bottom: 1px solid #eee;
+        box-shadow: 0 10px 30px rgba(0,0,0,.08);
+      }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .hero-text h1 { font-size: 1.8rem; }
+      .hero-text p { font-size: 1rem; }
+      .hero-text .trust-badge { gap: 16px; }
+      .hero-visual .mockup { height: 220px; }
+      .advantages .cards { grid-template-columns: 1fr; }
+      .process .steps { grid-template-columns: 1fr; }
+      .section-title { font-size: 1.6rem; }
+      .cta-section h2 { font-size: 1.6rem; }
+      .footer .container { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 导航栏 ==================== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><i class="fas fa-star"></i> 星吧</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">首页</a></li>
+        <li><a href="services.html">服务</a></li>
+        <li><a href="cases.html">案例</a></li>
+        <li><a href="about.html">关于</a></li>
+        <li><a href="about.html#contact">联系</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== Hero 主视觉 ==================== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-text fade-in">
+        <h1>让每个企业<br>都拥有<span class="highlight">专业官网</span></h1>
+        <p>
+          <i class="fas fa-robot" style="color:#f0c040;margin-right:4px;"></i> AI驱动的高效建站服务 ·
+          <strong style="color:#f0c040;">1999元起</strong> ·
+          <strong style="color:#f0c040;">3天</strong>极速交付
+        </p>
+        <a href="about.html#contact" class="btn btn-primary">
+          <i class="fas fa-paper-plane"></i> 免费获取方案
+        </a>
+        <div class="trust-badge">
+          <span><i class="fas fa-check-circle"></i> 已服务 100+ 企业</span>
+          <span><i class="fas fa-clock"></i> 平均 3 天交付</span>
+          <span><i class="fas fa-shield-alt"></i> 7 天无忧售后</span>
+        </div>
+      </div>
+      <div class="hero-visual fade-in">
+        <div class="mockup">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <i class="fas fa-laptop-code"></i>
+          <p>您的官网 · 即将呈现</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 核心优势 ==================== -->
+  <section class="advantages" id="advantages">
+    <div class="container">
+      <h2 class="section-title fade-in">为什么选择星吧？</h2>
+      <p class="section-subtitle fade-in">我们用AI重新定义了建站的效率与品质</p>
+      <div class="cards">
+        <!-- 优势1 -->
+        <div class="card fade-in">
+          <div class="icon"><i class="fas fa-bolt"></i></div>
+          <span class="badge badge-gold">极速交付</span>
+          <h3>3天上线</h3>
+          <p>借助AI辅助设计开发，大幅缩短传统建站流程，最快3天即可完成交付，让您抢先一步上线。</p>
+        </div>
+        <!-- 优势2 -->
+        <div class="card fade-in">
+          <div class="icon"><i class="fas fa-coins"></i></div>
+          <span class="badge badge-green">高性价比</span>
+          <h3>传统建站一半价格</h3>
+          <p>AI技术降低开发成本，1999元起即可拥有专业官网，性价比远超传统建站公司的报价。</p>
+        </div>
+        <!-- 优势3 -->
+        <div class="card fade-in">
+          <div class="icon"><i class="fas fa-palette"></i></div>
+          <span class="badge badge-blue">专业品质</span>
+          <h3>定制设计不套模板</h3>
+          <p>每个网站都是根据您品牌调性量身定制，拒绝廉价模板，呈现真正专业的品牌形象。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 服务流程 ==================== -->
+  <section class="process" id="process">
+    <div class="container">
+      <h2 class="section-title fade-in">合作流程</h2>
+      <p class="section-subtitle fade-in">四步打造专属于您的企业官网</p>
+      <div class="steps">
+        <div class="step fade-in">
+          <div class="num">1</div>
+          <h4>需求沟通</h4>
+          <p>深入了解您的行业、品牌和需求，明确建站目标与功能规划</p>
+        </div>
+        <div class="step fade-in">
+          <div class="num">2</div>
+          <h4>方案设计</h4>
+          <p>AI辅助生成设计方案，您确认后进入开发，确保风格精准</p>
+        </div>
+        <div class="step fade-in">
+          <div class="num">3</div>
+          <h4>内容制作</h4>
+          <p>高效开发与内容填充，您随时查看进度，实时反馈调整</p>
+        </div>
+        <div class="step fade-in">
+          <div class="num">4</div>
+          <h4>极速交付</h4>
+          <p>测试验收后上线部署，附赠7天售后服务，无忧运营</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 底部 CTA ==================== -->
+  <section class="cta-section">
+    <div class="container fade-in">
+      <h2>准备好拥有你的官网了吗？</h2>
+      <p>1999元起，3天即可上线，立即咨询获取专属方案</p>
+      <a href="about.html#contact" class="btn btn-primary">
+        <i class="fas fa-comments"></i> 立即咨询
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== 页脚 ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">
+        <div class="logo"><i class="fas fa-star"></i> 星吧</div>
+        <p>AI驱动的高效建站服务</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">首页</a>
+        <a href="services.html">服务</a>
+        <a href="cases.html">案例</a>
+        <a href="about.html">关于</a>
+        <a href="about.html#contact">联系</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 星吧 Xingba. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- ==================== JavaScript ==================== -->
+  <script>
+    /* ---- 汉堡菜单 ---- */
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+    /* 点击链接后关闭菜单 */
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    /* ---- 导航栏滚动阴影 ---- */
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    /* ---- IntersectionObserver 入场动效 ---- */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

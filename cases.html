@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  星吧 - 案例页
+  设计：现代简约 · 科技感 · 专业信赖
+  主色：#1a1a4e  辅色：#f0c040  底色：#ffffff
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>客户案例 | 星吧 - AI驱动的高效建站</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ===================== 全局重置 & 基础 ===================== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                   "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      color: #333; background: #fff; line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===================== 通用组件 ===================== */
+    .section-title {
+      text-align: center; font-size: 2rem; font-weight: 700;
+      color: #1a1a4e; margin-bottom: 1rem;
+    }
+    .section-subtitle {
+      text-align: center; font-size: 1.05rem;
+      color: #666; margin-bottom: 3rem;
+    }
+    .btn {
+      display: inline-block; padding: 14px 40px; border-radius: 6px;
+      font-size: 1rem; font-weight: 600; cursor: pointer;
+      transition: all .3s ease; border: none;
+    }
+    .btn-primary {
+      background: #f0c040; color: #1a1a4e;
+    }
+    .btn-primary:hover {
+      background: #e0b030; transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(240,192,64,.35);
+    }
+    .btn-outline {
+      background: transparent; color: #f0c040;
+      border: 2px solid #f0c040;
+    }
+    .btn-outline:hover {
+      background: #f0c040; color: #1a1a4e; transform: translateY(-2px);
+    }
+
+    /* ===================== 导航栏 ===================== */
+    .navbar {
+      position: fixed; top: 0; left: 0; width: 100%;
+      background: rgba(255,255,255,.95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid #eee; z-index: 1000;
+      transition: box-shadow .3s ease;
+    }
+    .navbar.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.08); }
+    .navbar .container {
+      display: flex; justify-content: space-between;
+      align-items: center; height: 68px;
+    }
+    .navbar .logo {
+      font-size: 1.5rem; font-weight: 800; color: #1a1a4e;
+      letter-spacing: -0.5px;
+    }
+    .navbar .logo i { color: #f0c040; margin-right: 4px; }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      font-size: .95rem; color: #555; font-weight: 500;
+      transition: color .3s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: -4px;
+      width: 0; height: 2px; background: #f0c040;
+      transition: width .3s ease;
+    }
+    .nav-links a:hover { color: #1a1a4e; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: #1a1a4e; }
+    .nav-links a.active::after { width: 100%; }
+
+    /* 移动端汉堡菜单 */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; background: none; border: none;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2.5px;
+      background: #1a1a4e; border-radius: 2px;
+      transition: all .3s ease;
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,6px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-6px); }
+
+    /* ===================== 页脚 ===================== */
+    .footer {
+      background: #1a1a4e; color: rgba(255,255,255,.7);
+      padding: 40px 0 24px;
+    }
+    .footer .container {
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 20px;
+    }
+    .footer-brand .logo {
+      font-size: 1.4rem; font-weight: 800; color: #fff;
+    }
+    .footer-brand .logo i { color: #f0c040; }
+    .footer-brand p { font-size: .85rem; margin-top: 4px; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: .88rem; transition: color .3s; }
+    .footer-links a:hover { color: #f0c040; }
+    .footer-bottom {
+      margin-top: 24px; padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      text-align: center; font-size: .82rem;
+    }
+
+    /* ===================== 页面标题 ===================== */
+    .page-header {
+      padding: 120px 0 50px; background: #f8f9fc;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-size: 2.4rem; font-weight: 700; color: #1a1a4e;
+    }
+    .page-header p { color: #666; font-size: 1.05rem; margin-top: 8px; }
+
+    /* ===================== 案例筛选 / 统计 ===================== */
+    .stats-bar {
+      padding: 30px 0; background: #fff;
+      border-bottom: 1px solid #eee;
+    }
+    .stats-bar .stats {
+      display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;
+    }
+    .stats-bar .stat { text-align: center; }
+    .stats-bar .stat .num {
+      font-size: 2rem; font-weight: 800; color: #1a1a4e;
+    }
+    .stats-bar .stat .label { font-size: .85rem; color: #888; margin-top: 2px; }
+
+    /* ===================== 案例网格 ===================== */
+    .cases {
+      padding: 60px 0 100px; background: #f8f9fc;
+    }
+    .cases .grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 30px;
+    }
+    .cases .card {
+      background: #fff; border-radius: 16px; overflow: hidden;
+      border: 1px solid #eee;
+      transition: all .4s ease;
+    }
+    .cases .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(26,26,78,.12);
+    }
+    /* 占位图 */
+    .cases .card .thumb {
+      height: 220px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 12px;
+      position: relative; overflow: hidden;
+    }
+    .cases .card .thumb i {
+      font-size: 2.6rem; opacity: .3; transition: all .4s;
+    }
+    .cases .card:hover .thumb i {
+      opacity: .6; transform: scale(1.1);
+    }
+    .cases .card .thumb .industry-tag {
+      font-size: .82rem; padding: 4px 14px;
+      border-radius: 20px; font-weight: 600;
+    }
+    /* 不同行业配色 */
+    .thumb-caiyin { background: linear-gradient(135deg, #fff5e6, #ffe0b2); }
+    .thumb-caiyin i, .thumb-caiyin .industry-tag { color: #e65100; }
+    .thumb-caiyin .industry-tag { background: rgba(230,81,0,.12); }
+
+    .thumb-jianshen { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+    .thumb-jianshen i, .thumb-jianshen .industry-tag { color: #2e7d32; }
+    .thumb-jianshen .industry-tag { background: rgba(46,125,50,.12); }
+
+    .thumb-jiaoyu { background: linear-gradient(135deg, #e3f2fd, #bbdefb); }
+    .thumb-jiaoyu i, .thumb-jiaoyu .industry-tag { color: #1565c0; }
+    .thumb-jiaoyu .industry-tag { background: rgba(21,101,192,.12); }
+
+    .thumb-jiazheng { background: linear-gradient(135deg, #fce4ec, #f8bbd0); }
+    .thumb-jiazheng i, .thumb-jiazheng .industry-tag { color: #c62828; }
+    .thumb-jiazheng .industry-tag { background: rgba(198,40,40,.12); }
+
+    .thumb-jiancai { background: linear-gradient(135deg, #ede7f6, #d1c4e9); }
+    .thumb-jiancai i, .thumb-jiancai .industry-tag { color: #4527a0; }
+    .thumb-jiancai .industry-tag { background: rgba(69,39,160,.12); }
+
+    .thumb-waimao { background: linear-gradient(135deg, #e0f7fa, #b2ebf2); }
+    .thumb-waimao i, .thumb-waimao .industry-tag { color: #00838f; }
+    .thumb-waimao .industry-tag { background: rgba(0,131,143,.12); }
+
+    .cases .card .info {
+      padding: 24px; text-align: center;
+    }
+    .cases .card .info h3 {
+      font-size: 1.1rem; color: #1a1a4e; margin-bottom: 6px;
+    }
+    .cases .card .info p {
+      font-size: .88rem; color: #888; margin-bottom: 16px; line-height: 1.6;
+    }
+    .cases .card .info .meta {
+      display: flex; justify-content: center; gap: 16px; margin-bottom: 14px;
+    }
+    .cases .card .info .meta span {
+      font-size: .78rem; color: #999; display: flex; align-items: center; gap: 4px;
+    }
+    .cases .card .info .meta i { color: #f0c040; }
+    .cases .card .info .btn { padding: 10px 28px; font-size: .9rem; }
+
+    /* ===================== 入场动效 ===================== */
+    .fade-in {
+      opacity: 0; transform: translateY(30px);
+      transition: all .7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===================== 响应式 ===================== */
+    @media (max-width: 992px) {
+      .cases .grid { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0;
+        width: 100%; background: #fff; flex-direction: column;
+        padding: 20px 24px; gap: 16px;
+        border-bottom: 1px solid #eee;
+        box-shadow: 0 10px 30px rgba(0,0,0,.08);
+      }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .page-header h1 { font-size: 1.8rem; }
+      .cases .grid { grid-template-columns: 1fr; }
+      .stats-bar .stats { gap: 30px; }
+      .stats-bar .stat .num { font-size: 1.5rem; }
+      .section-title { font-size: 1.6rem; }
+      .footer .container { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 导航栏 ==================== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><i class="fas fa-star"></i> 星吧</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="services.html">服务</a></li>
+        <li><a href="cases.html" class="active">案例</a></li>
+        <li><a href="about.html">关于</a></li>
+        <li><a href="about.html#contact">联系</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== 页面标题 ==================== -->
+  <section class="page-header">
+    <div class="container fade-in">
+      <h1>客户案例</h1>
+      <p>覆盖多个行业的成功案例，用实力说话</p>
+    </div>
+  </section>
+
+  <!-- ==================== 数据统计 ==================== -->
+  <section class="stats-bar">
+    <div class="container">
+      <div class="stats fade-in">
+        <div class="stat">
+          <div class="num">100+</div>
+          <div class="label">服务企业</div>
+        </div>
+        <div class="stat">
+          <div class="num">6+</div>
+          <div class="label">覆盖行业</div>
+        </div>
+        <div class="stat">
+          <div class="num">3天</div>
+          <div class="label">平均交付</div>
+        </div>
+        <div class="stat">
+          <div class="num">98%</div>
+          <div class="label">客户满意度</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 案例展示 ==================== -->
+  <section class="cases" id="cases">
+    <div class="container">
+      <p class="section-subtitle fade-in">以下为部分精选案例，排名不分先后</p>
+      <div class="grid">
+        <!-- 案例 1：餐饮 -->
+        <div class="card fade-in">
+          <div class="thumb thumb-caiyin">
+            <i class="fas fa-utensils"></i>
+            <span class="industry-tag"><i class="fas fa-tag"></i> 餐饮</span>
+          </div>
+          <div class="info">
+            <h3>味鲜来 · 中餐厅</h3>
+            <p>品牌官网展示 + 在线预订 + 菜单浏览</p>
+            <div class="meta">
+              <span><i class="fas fa-clock"></i> 3天交付</span>
+              <span><i class="fas fa-layer-group"></i> 标准版</span>
+            </div>
+            <button class="btn btn-outline" onclick="alert('演示链接：https://weixianlai.example.com')">
+              <i class="fas fa-external-link-alt"></i> 查看网站
+            </button>
+          </div>
+        </div>
+
+        <!-- 案例 2：健身 -->
+        <div class="card fade-in">
+          <div class="thumb thumb-jianshen">
+            <i class="fas fa-dumbbell"></i>
+            <span class="industry-tag"><i class="fas fa-tag"></i> 健身</span>
+          </div>
+          <div class="info">
+            <h3>FitZone 健身工作室</h3>
+            <p>课程展示 + 教练团队 + 预约体验</p>
+            <div class="meta">
+              <span><i class="fas fa-clock"></i> 5天交付</span>
+              <span><i class="fas fa-layer-group"></i> 标准版</span>
+            </div>
+            <button class="btn btn-outline" onclick="alert('演示链接：https://fitzone.example.com')">
+              <i class="fas fa-external-link-alt"></i> 查看网站
+            </button>
+          </div>
+        </div>
+
+        <!-- 案例 3：教育 -->
+        <div class="card fade-in">
+          <div class="thumb thumb-jiaoyu">
+            <i class="fas fa-graduation-cap"></i>
+            <span class="industry-tag"><i class="fas fa-tag"></i> 教育</span>
+          </div>
+          <div class="info">
+            <h3>启睿教育科技</h3>
+            <p>课程体系 + 师资介绍 + 在线报名</p>
+            <div class="meta">
+              <span><i class="fas fa-clock"></i> 4天交付</span>
+              <span><i class="fas fa-layer-group"></i> 专业版</span>
+            </div>
+            <button class="btn btn-outline" onclick="alert('演示链接：https://qirui.example.com')">
+              <i class="fas fa-external-link-alt"></i> 查看网站
+            </button>
+          </div>
+        </div>
+
+        <!-- 案例 4：家政 -->
+        <div class="card fade-in">
+          <div class="thumb thumb-jiazheng">
+            <i class="fas fa-hand-sparkles"></i>
+            <span class="industry-tag"><i class="fas fa-tag"></i> 家政</span>
+          </div>
+          <div class="info">
+            <h3>洁佳家政服务</h3>
+            <p>服务项目 + 价格透明 + 在线预约</p>
+            <div class="meta">
+              <span><i class="fas fa-clock"></i> 6天交付</span>
+              <span><i class="fas fa-layer-group"></i> 标准版</span>
+            </div>
+            <button class="btn btn-outline" onclick="alert('演示链接：https://jiejia.example.com')">
+              <i class="fas fa-external-link-alt"></i> 查看网站
+            </button>
+          </div>
+        </div>
+
+        <!-- 案例 5：建材 -->
+        <div class="card fade-in">
+          <div class="thumb thumb-jiancai">
+            <i class="fas fa-hard-hat"></i>
+            <span class="industry-tag"><i class="fas fa-tag"></i> 建材</span>
+          </div>
+          <div class="info">
+            <h3>鼎固建材集团</h3>
+            <p>产品展示 + 工程案例 + 联系询价</p>
+            <div class="meta">
+              <span><i class="fas fa-clock"></i> 5天交付</span>
+              <span><i class="fas fa-layer-group"></i> 专业版</span>
+            </div>
+            <button class="btn btn-outline" onclick="alert('演示链接：https://dinggu.example.com')">
+              <i class="fas fa-external-link-alt"></i> 查看网站
+            </button>
+          </div>
+        </div>
+
+        <!-- 案例 6：外贸 -->
+        <div class="card fade-in">
+          <div class="thumb thumb-waimao">
+            <i class="fas fa-ship"></i>
+            <span class="industry-tag"><i class="fas fa-tag"></i> 外贸</span>
+          </div>
+          <div class="info">
+            <h3>海联国际贸易</h3>
+            <p>中英双语官网 + 产品目录 + 询盘表单</p>
+            <div class="meta">
+              <span><i class="fas fa-clock"></i> 7天交付</span>
+              <span><i class="fas fa-layer-group"></i> 专业版</span>
+            </div>
+            <button class="btn btn-outline" onclick="alert('演示链接：https://hailian.example.com')">
+              <i class="fas fa-external-link-alt"></i> 查看网站
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 底部 CTA ==================== -->
+  <section class="cta-section" style="padding:70px 0;background:linear-gradient(135deg,#1a1a4e,#2a2a7e);text-align:center;position:relative;overflow:hidden;">
+    <div class="container fade-in" style="position:relative;z-index:1;">
+      <h2 style="font-size:2rem;font-weight:700;color:#fff;margin-bottom:10px;">下一个案例就是您的企业</h2>
+      <p style="color:rgba(255,255,255,.65);font-size:1.05rem;margin-bottom:28px;">无论您属于哪个行业，我们都能为您打造专业官网</p>
+      <a href="about.html#contact" class="btn btn-primary" style="font-size:1.05rem;padding:16px 48px;">
+        <i class="fas fa-comments"></i> 立即咨询
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== 页脚 ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">
+        <div class="logo"><i class="fas fa-star"></i> 星吧</div>
+        <p>AI驱动的高效建站服务</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">首页</a>
+        <a href="services.html">服务</a>
+        <a href="cases.html">案例</a>
+        <a href="about.html">关于</a>
+        <a href="about.html#contact">联系</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 星吧 Xingba. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- ==================== JavaScript ==================== -->
+  <script>
+    /* ---- 汉堡菜单 ---- */
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    /* ---- 导航栏滚动阴影 ---- */
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    /* ---- IntersectionObserver 入场动效 ---- */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
